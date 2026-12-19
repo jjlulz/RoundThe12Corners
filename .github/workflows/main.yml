@@ -28,10 +28,18 @@ jobs:
           git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
           echo "$HOME/theos/bin" >> "$GITHUB_PATH"
-
+      
       - name: sdks
         run: |
-          git clone https://github.com/theos/sdks.git "$HOME/theos/sdks"
+          if [ -d "$HOME/theos/sdks/.git" ]; then
+            echo "SDK repository already exists; updating it."
+            git -C "$HOME/theos/sdks" pull --ff-only
+          elif [ -d "$HOME/theos/sdks" ] && [ "$(find "$HOME/theos/sdks" -mindepth 1 -maxdepth 1 | wc -l)" -gt 0 ]; then
+            echo "Existing SDK directory is populated; keeping it."
+          else
+            rmdir "$HOME/theos/sdks" 2>/dev/null || true
+            git clone https://github.com/theos/sdks.git "$HOME/theos/sdks"
+          fi
 
       - name: build
         run: |
