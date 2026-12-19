@@ -1,9 +1,10 @@
 TARGET := iphone:clang:latest:12.0
-INSTALL_TARGET_PROCESSES = Preferences
+ARCHS = arm64
 
 include $(THEOS)/makefiles/common.mk
 
 BUNDLE_NAME = RoundTheCornersPrefs
+
 RoundTheCornersPrefs_FILES = rtcRootListController.m
 RoundTheCornersPrefs_FRAMEWORKS = UIKit
 RoundTheCornersPrefs_PRIVATE_FRAMEWORKS = Preferences
