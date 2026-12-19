@@ -1,4 +1,4 @@
-name: Build RoundTheCorners (iOS 12)
+name: deb
 
 on:
   push:
@@ -11,37 +11,37 @@ permissions:
 
 jobs:
   build:
-    name: Build rootful iOS package
-    runs-on: macos-14
+    name: build deb
+    runs-on: macos-15
 
     steps:
-      - name: Check out source
+      - name: checkout@v4
         uses: actions/checkout@v4
 
-      - name: Install build dependencies
+      - name: get ldid and dpkg
         run: |
           brew update
           brew install ldid dpkg
 
-      - name: Install Theos
+      - name: get Theos
         run: |
           git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
           echo "$HOME/theos/bin" >> "$GITHUB_PATH"
 
-      - name: Install iOS SDKs
+      - name: sdks
         run: |
           git clone https://github.com/theos/sdks.git "$HOME/theos/sdks"
 
-      - name: Build Debian package
+      - name: build
         run: |
           make clean
           make package FINALPACKAGE=1
 
-      - name: Upload package
+      - name: get deb
         uses: actions/upload-artifact@v4
         with:
-          name: RoundTheCorners-iOS12-deb
+          name: RoundThe12Corners
           path: packages/*.deb
           if-no-files-found: error
           retention-days: 14
