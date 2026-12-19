@@ -9,6 +9,7 @@ RoundTheCornersPrefs_FILES = rtcRootListController.m
 RoundTheCornersPrefs_FRAMEWORKS = UIKit
 RoundTheCornersPrefs_INSTALL_PATH = /Library/PreferenceBundles
 RoundTheCornersPrefs_CFLAGS = -fobjc-arc
+RoundTheCornersPrefs_LDFLAGS = -undefined dynamic_lookup
 RoundTheCornersPrefs_RESOURCE_DIRS = Resources
 
 include $(THEOS_MAKE_PATH)/bundle.mk
