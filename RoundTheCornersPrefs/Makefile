@@ -7,7 +7,6 @@ BUNDLE_NAME = RoundTheCornersPrefs
 
 RoundTheCornersPrefs_FILES = rtcRootListController.m
 RoundTheCornersPrefs_FRAMEWORKS = UIKit
-RoundTheCornersPrefs_PRIVATE_FRAMEWORKS = Preferences
 RoundTheCornersPrefs_INSTALL_PATH = /Library/PreferenceBundles
 RoundTheCornersPrefs_CFLAGS = -fobjc-arc
 RoundTheCornersPrefs_RESOURCE_DIRS = Resources
