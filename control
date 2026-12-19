@@ -1,0 +1,9 @@
+Package: com.wings.rtc
+Name: RoundTheCorners (iOS 12)
+Version: 1.0.1
+Architecture: iphoneos-arm
+Description: Rounds SpringBoard window corners.
+Maintainer: wings
+Author: wings
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 12.0)
